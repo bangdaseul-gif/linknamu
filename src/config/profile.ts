@@ -9,7 +9,7 @@ export const profile = {
   name: "방다슬",
   bio: "세계 최강 바이브 코드",
   // public/ 폴더에 사진을 넣고 경로를 바꿔 주세요. 예: "/profile.jpg"
-  image: "/profile.svg",
+  image: "/bangbang.png",
 };
 
 // TODO: 예시 주소를 실제 링크로 바꿔 주세요.
