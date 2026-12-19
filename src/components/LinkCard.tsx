@@ -1,15 +1,28 @@
+import CopyEmailButton from "@/components/CopyEmailButton";
 import type { LinkItem } from "@/config/profile";
 
 export default function LinkCard({ link }: { link: LinkItem }) {
-  return (
+  // 메일 링크는 새 창으로 열면 빈 탭이 남을 수 있어 현재 창에서 엽니다.
+  const isEmail = link.url.startsWith("mailto:");
+
+  const card = (
     <a
       href={link.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="flex min-h-14 w-full items-center justify-center rounded-xl border border-stone-300 bg-white px-5 py-4 text-center font-medium transition-colors hover:border-green-800 hover:bg-green-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700 dark:border-stone-700 dark:bg-stone-900 dark:hover:border-green-400 dark:hover:bg-stone-800 dark:focus-visible:outline-green-400"
+      target={isEmail ? undefined : "_blank"}
+      rel={isEmail ? undefined : "noopener noreferrer"}
+      className="glass flex min-h-16 w-full items-center justify-center rounded-3xl px-6 py-4 text-center text-[1.0625rem] font-semibold tracking-tight"
     >
       {link.title}
-      <span className="sr-only"> (새 창에서 열림)</span>
+      {!isEmail && <span className="sr-only"> (새 창에서 열림)</span>}
     </a>
+  );
+
+  if (!isEmail) return card;
+
+  return (
+    <div className="flex gap-3">
+      {card}
+      <CopyEmailButton email={link.url.slice("mailto:".length)} />
+    </div>
   );
 }

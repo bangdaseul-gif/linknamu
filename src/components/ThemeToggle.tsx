@@ -15,7 +15,7 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggleTheme}
       aria-label="화면 밝기 모드 전환"
-      className="flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-stone-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-green-700 dark:hover:bg-stone-800 dark:focus-visible:outline-green-400"
+      className="glass flex h-11 w-11 items-center justify-center rounded-full"
     >
       <svg
         viewBox="0 0 24 24"
