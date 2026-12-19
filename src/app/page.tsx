@@ -1,4 +1,4 @@
-import LinkCard from "@/components/LinkCard";
+import LinkList from "@/components/LinkList";
 import Profile from "@/components/Profile";
 import ThemeToggle from "@/components/ThemeToggle";
 import { links, profile } from "@/config/profile";
@@ -11,13 +11,7 @@ export default function Home() {
       </div>
       <div className="w-full max-w-md">
         <Profile {...profile} />
-        <ul className="mt-12 space-y-5">
-          {links.map((link) => (
-            <li key={link.id}>
-              <LinkCard link={link} />
-            </li>
-          ))}
-        </ul>
+        <LinkList links={links} />
       </div>
     </main>
   );
