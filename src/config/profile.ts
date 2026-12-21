@@ -13,6 +13,7 @@ export const profile = {
 };
 
 export const links: LinkItem[] = [
+  { id: "news", title: "보험 뉴스 모아보기", url: "/news" },
   { id: "github", title: "깃허브", url: "https://github.com/bangdaseul-gif" },
   { id: "blog", title: "블로그", url: "https://www.naver.com" },
   { id: "email", title: "이메일", url: "mailto:bangdaseul@gmail.com" },
